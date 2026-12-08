@@ -14,7 +14,7 @@ terraform {
   }
   backend "s3" {
     bucket       = "terraform-900123204721-us-east-2-an"
-    key          = "snowflake/users-project/terraform.tfstate"
+    key          = "snowflake/trial-20261201/terraform.tfstate"
     region       = "us-east-2"
     use_lockfile = true # <--- Replaces dynamodb_table
     #   dynamodb_table = "terraform-state-locks"  # no longer needed if using "use_lockfile = true"
