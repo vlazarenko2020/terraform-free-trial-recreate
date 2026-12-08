@@ -95,7 +95,7 @@ resource "snowflake_grant_privileges_to_account_role" "S3_BRONZE_EXTERNAL_TABLES
 
   on_schema_object {
     object_type = "STAGE"
-    object_name = snowflake_stage.S3_BRONZE_EXTERNAL_TABLES_STAGE.fully_qualified_name
+    object_name = snowflake_stage_external_s3.S3_BRONZE_EXTERNAL_TABLES_STAGE.fully_qualified_name
   }
 }
 
