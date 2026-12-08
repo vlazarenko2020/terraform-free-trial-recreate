@@ -1,6 +1,7 @@
 
 # AWS S3 integration with minimal fields set.
 resource "snowflake_storage_integration_aws" "STG_INTEGR_FOR_EXTERNAL_EXAMPLE_TABLES_IN_S3" {
+  provider = snowflake.provider_with_ACCOUNTADMIN
   name                      = "STG_INTEGR_FOR_EXTERNAL_EXAMPLE_TABLES_IN_S3"
   enabled                   = true
   storage_provider     = "S3"
