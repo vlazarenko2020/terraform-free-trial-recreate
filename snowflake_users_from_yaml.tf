@@ -19,8 +19,8 @@ resource "snowflake_user" "bulk_users" {
 
   # Dynamically construct the key and login_name as FIRST_LAST
   for_each = { for user in local.users_data : upper("${user.first_name}_${user.last_name}") => user }
-  #      ^                                                                                      ^
-  #      ^                                                                                      ^
+  #          ^                                                                                      ^
+  #          ^                                                                                      ^
   # The curly braces {} are the exact syntax in Terraform that tell it: "Take the results of this loop and build a Map (an object/dictionary)."
   # each.key evaluates to "JOHN_DOE", "JANE_SMITH", etc.
 

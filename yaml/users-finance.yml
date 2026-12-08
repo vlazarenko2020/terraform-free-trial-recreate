@@ -11,3 +11,6 @@ users:
   - first_name: Karen
     last_name: Bistol
     email: kbitol@example.com
+  - first_name: Gina
+    last_name: Johnson
+    email: gina.johnson@example.com

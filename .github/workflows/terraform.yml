@@ -19,31 +19,29 @@ jobs:
 
     # Map environment variables from GitHub Secrets so Terraform/Providers can read them
     env:
-      # AWS_REGION: ${{ secrets.AWS_REGION }}
-
-
-      # -- in main.tf I use "account_name = var.account_name". 
-      # -- It translates to "TF_VAR_account_name: ${{ secrets.SNOWFLAKE_ACCOUNT }}" that I defined below.
-      # -- No need in SNOWFLAKE_ACCOUNT, because the Snowflake provider will read the account_name from TF_VAR_account_name.
-      # SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }} 
 
       # -- in main.tf I use "user = var.snowflake_user". 
-      # --It translates to "TF_VAR_snowflake_user: ${{ secrets.SNOWFLAKE_USER }}" that I defined below.
+      # -- It translates to "TF_VAR_snowflake_user: ${{ secrets.SNOWFLAKE_USER }}" that I defined below.
+      # -- No need in SNOWFLAKE_ACCOUNT, because the Snowflake provider will read the account_name from TF_VAR_account_name.
+      # SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }} 
       # -- No need in SNOWFLAKE_USER, because the Snowflake provider will read the account_name from TF_VAR_snowflake_user.
       # SNOWFLAKE_USER: ${{ secrets.SNOWFLAKE_USER }}
-      
+
+      # AWS_REGION: ${{ secrets.AWS_REGION }}
+
+      # - Map environment variables from GitHub Secrets so Terraform/Providers can read them      
       SNOWFLAKE_PRIVATE_KEY: ${{ secrets.SNOWFLAKE_PRIVATE_KEY }}  # -- Private Key content from file in .ssh/snowflake_tf_snow_key.p8
       SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: ${{ secrets.SNOWFLAKE_PRIVATE_KEY_PASSPHRASE }}
 
 
+
       # - variables that are defined in variables.tf and terraform.tfvars
+      # - they are not available in github repo because file terraform.tfvars is in .gitignore, but they are available in GitHub Secrets
       TF_VAR_organization_name: ${{ secrets.SNOWFLAKE_ORGANIZATION_NAME }}
       TF_VAR_account_name: ${{ secrets.SNOWFLAKE_ACCOUNT }}
       TF_VAR_snowflake_user: ${{ secrets.SNOWFLAKE_USER }}
       TF_VAR_private_key_path: "~/.ssh/snowflake_tf_snow_key.p8"
 
-
-      # - variables that are defined in variables.tf and terraform.tfvars
       TF_VAR_login_name: ${{ secrets.TMP_LOGIN_NAME }}
       TF_VAR_first_name: ${{ secrets.TMP_FIRST_NAME }}
       TF_VAR_last_name: ${{ secrets.TMP_LAST_NAME }}
