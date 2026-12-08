@@ -67,3 +67,36 @@ resource "snowflake_stage_external_s3" "S3_BRONZE_EXTERNAL_TABLES_STAGE" {
   storage_integration  = snowflake_storage_integration_aws.STG_INTEGR_FOR_EXTERNAL_EXAMPLE_TABLES_IN_S3.name
 }
 # ---------------------------------------------------------------------------
+
+
+resource "snowflake_grant_privileges_to_account_role" "EXTARNAL_TABLES_DB_usage" {
+  account_role_name = snowflake_account_role.FINANCE_EXTERNAL_TABLES_ANALYST_ROLE.name
+  privileges        = ["USAGE"]
+
+  on_account_object {
+    object_type = "DATABASE"
+    object_name = snowflake_database.EXTARNAL_TABLES_DB.name
+  }
+}
+
+resource "snowflake_grant_privileges_to_account_role" "BRONZE_SCHEMA_IN_EXTARNAL_TABLES_DB_usage" {
+  account_role_name = snowflake_account_role.FINANCE_EXTERNAL_TABLES_ANALYST_ROLE.name
+  privileges        = ["USAGE"]
+
+  on_schema {
+    schema_name = snowflake_schema.BRONZE_SCHEMA_IN_EXTARNAL_TABLES_DB.fully_qualified_name
+  }
+}
+
+
+resource "snowflake_grant_privileges_to_account_role" "S3_BRONZE_EXTERNAL_TABLES_STAGE_usage" {
+  account_role_name = snowflake_account_role.FINANCE_EXTERNAL_TABLES_ANALYST_ROLE.name
+  privileges        = ["USAGE"]
+
+  on_schema_object {
+    object_type = "STAGE"
+    object_name = snowflake_stage.S3_BRONZE_EXTERNAL_TABLES_STAGE.fully_qualified_name
+  }
+}
+
+
